@@ -42,7 +42,9 @@ ctest --test-dir build -C Debug --output-on-failure
 
 ```
 cmake -S . -B build-clang -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_COMPILER=clang++
+
 cmake --build build-clang
+
 ctest --test-dir build-clang --output-on-failure
 ```
 

@@ -1,9 +1,18 @@
+
+/**
+ * @file test_supervised_entity.cpp
+ * @brief Unit tests for the SupervisedEntity class.
+ */
 #include <gtest/gtest.h>
 #include "phm/supervised_entity.hpp"
 
 using namespace phm;
 using namespace std::chrono;
 
+
+/**
+ * @test Checks if reporting a checkpoint updates the entity state according to the engine.
+ */
 TEST(SupervisedEntityTest, ReportingCheckpointUpdatesEntityStateBasedOnEngine) {
   EntitySupervisionConfig cfg;
   cfg.logical = LogicalConfig{{"A","B"}};

@@ -1,3 +1,8 @@
+
+/**
+ * @file test_supervised_checkpoint.cpp
+ * @brief Unit tests for the SupervisedCheckpoint class.
+ */
 #include <gtest/gtest.h>
 
 #include "phm/supervised_entity.hpp"
@@ -6,13 +11,17 @@
 
 using namespace phm;
 
+
+/**
+ * @test Checks if calling Reached on a checkpoint delegates to the entity and keeps the entity state OK.
+ */
 TEST(SupervisedCheckpointTest, ReachedDelegatesToEntityAndKeepsEntityOk)
 {
-  // --- konfiguracja supervision ---
+  // --- supervision configuration ---
   EntitySupervisionConfig cfg;
   cfg.logical = LogicalConfig{{"A", "B"}};
 
-  // --- encja ---
+  // --- entity ---
   SupervisedEntity entity{"Entity1", cfg};
   entity.StartSupervision();
 

@@ -1,9 +1,18 @@
+
+/**
+ * @file test_deadline_supervision.cpp
+ * @brief Unit tests for the DeadlineSupervision class.
+ */
 #include <gtest/gtest.h>
 #include "phm/deadline_supervision.hpp"
 
 using namespace phm;
 using namespace std::chrono;
 
+
+/**
+ * @test Checks if exceeding the maximum allowed duration between checkpoints results in a failure and deadline violation.
+ */
 TEST(DeadlineSupervisionTest, ExceedingMaxDurationFails) {
   DeadlineSupervision sup(DeadlineConfig{"START","END", 100ms});
   const EntityId eid = "E1";

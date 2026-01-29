@@ -2,14 +2,26 @@
 
 namespace phm {
 
+
+/**
+ * @details Initializes the AliveSupervision object with the provided configuration.
+ */
 AliveSupervision::AliveSupervision(AliveConfig cfg) : cfg_(std::move(cfg)) {}
 
+
+/**
+ * @details Resets the last heartbeat, status, and clears all violations.
+ */
 void AliveSupervision::Reset() {
   last_heartbeat_.reset();
   status_ = SupervisionStatus::kOk;
   violations_.clear();
 }
 
+
+/**
+ * @details Updates the last heartbeat timestamp if the reported checkpoint matches the configured heartbeat checkpoint. No action is taken if already failed.
+ */
 void AliveSupervision::ReportCheckpoint(const EntityId& /*entity_id*/,
                                         const CheckpointId& checkpoint_id,
                                         Timestamp ts) {
@@ -19,6 +31,10 @@ void AliveSupervision::ReportCheckpoint(const EntityId& /*entity_id*/,
   }
 }
 
+
+/**
+ * @details Checks if the time since the last heartbeat exceeds the allowed silence. If so, sets status to failed and records a violation. No action is taken if already failed or if no heartbeat has been received yet.
+ */
 void AliveSupervision::Tick(const EntityId& entity_id, Timestamp now) {
   if (status_ == SupervisionStatus::kFailed) return;
   if (!last_heartbeat_) return; // not started yet -> no fail policy here (hook)

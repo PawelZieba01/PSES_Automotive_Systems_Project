@@ -1,9 +1,18 @@
+
+/**
+ * @file test_alive_supervision.cpp
+ * @brief Unit tests for the AliveSupervision class.
+ */
 #include <gtest/gtest.h>
 #include "phm/alive_supervision.hpp"
 
 using namespace phm;
 using namespace std::chrono;
 
+
+/**
+ * @test Checks if missing a heartbeat for longer than the maximum allowed silence results in a failure and alive violation.
+ */
 TEST(AliveSupervisionTest, MissingHeartbeatFailsAfterMaxSilence) {
   AliveSupervision sup(AliveConfig{"HB", 100ms});
   const EntityId eid = "E1";

@@ -2,13 +2,25 @@
 
 namespace phm {
 
+
+/**
+ * @details Initializes the HealthStateManager with a reference to the platform health interface.
+ */
 HealthStateManager::HealthStateManager(PlatformHealthInterface& phi) : phi_(phi) {}
 
+
+/**
+ * @details Registers a supervised entity by its ID. Ignores null pointers.
+ */
 void HealthStateManager::RegisterEntity(std::shared_ptr<ISupervisedEntity> entity) {
   if (!entity) return;
   entities_[entity->Id()] = std::move(entity);
 }
 
+
+/**
+ * @details Starts supervision for all registered entities, sets system state to running, and notifies the platform interface.
+ */
 void HealthStateManager::StartAll() {
   for (auto& [_, e] : entities_) {
     e->StartSupervision();
@@ -17,6 +29,10 @@ void HealthStateManager::StartAll() {
   phi_.SetState(system_state_);
 }
 
+
+/**
+ * @details Stops supervision for all registered entities, sets system state to stopped, and notifies the platform interface.
+ */
 void HealthStateManager::StopAll() {
   for (auto& [_, e] : entities_) {
     e->StopSupervision();
@@ -25,6 +41,10 @@ void HealthStateManager::StopAll() {
   phi_.SetState(system_state_);
 }
 
+
+/**
+ * @details Performs a periodic cycle: ticks all entities, collects their health reports, updates the system state, and reports both entity and system health to the platform interface.
+ */
 void HealthStateManager::TickAndCollect(Timestamp ts) {
   std::vector<HealthReport> reports;
   reports.reserve(entities_.size());
@@ -43,6 +63,10 @@ void HealthStateManager::TickAndCollect(Timestamp ts) {
   phi_.ReportHealth(sys_rep);
 }
 
+
+/**
+ * @details Aggregates the system health state from all entity reports. Returns failed if any entity failed, degraded if any are degraded, running if any are running/ok, otherwise stopped.
+ */
 SystemHealthState HealthStateManager::AggregateSystemState(const std::vector<HealthReport>& entity_reports) const {
   bool any_running_or_ok = false;
   bool any_degraded = false;
@@ -68,12 +92,16 @@ SystemHealthState HealthStateManager::AggregateSystemState(const std::vector<Hea
   return SystemHealthState::kStopped;
 }
 
+
+/**
+ * @details Builds a system health report using the given state and all entity reports. Aggregates all violations from entities into the system report.
+ */
 HealthReport HealthStateManager::BuildSystemReport(SystemHealthState state,
                                                   const std::vector<HealthReport>& entity_reports) const {
   HealthReport sys;
   sys.entity_id = "SYSTEM";
 
-  // Map system state to entity-like state field in report (uproszczenie).
+  // Map system state to entity-like state field in report (simplification).
   switch (state) {
     case SystemHealthState::kRunning:  sys.state = EntityHealthState::kOk; break;
     case SystemHealthState::kDegraded: sys.state = EntityHealthState::kDegraded; break;
@@ -81,7 +109,7 @@ HealthReport HealthStateManager::BuildSystemReport(SystemHealthState state,
     case SystemHealthState::kStopped:  sys.state = EntityHealthState::kStopped; break;
   }
 
-  // Hook: możesz agregować violations (np. spłaszczyć wszystkie z encji).
+  // Aggregate all violations from entities.
   for (const auto& r : entity_reports) {
     sys.violations.insert(sys.violations.end(), r.violations.begin(), r.violations.end());
   }

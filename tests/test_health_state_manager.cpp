@@ -1,3 +1,8 @@
+
+/**
+ * @file test_health_state_manager.cpp
+ * @brief Unit tests for the HealthStateManager class.
+ */
 #include <gtest/gtest.h>
 #include "phm/health_state_manager.hpp"
 #include <vector>
@@ -5,6 +10,9 @@
 using namespace phm;
 using namespace std::chrono;
 
+/**
+ * @brief Fake implementation of PlatformHealthInterface for testing purposes.
+ */
 class FakePlatformHealth : public PlatformHealthInterface {
 public:
   void SetState(SystemHealthState state) override {
@@ -24,6 +32,9 @@ public:
   std::vector<HealthReport> entity_reports;
 };
 
+/**
+ * @test Checks if entities can be registered and start/stop calls work as expected.
+ */
 TEST(HealthStateManagerTest, RegistersEntitiesAndStartStopCallsWork) {
   FakePlatformHealth phi;
   HealthStateManager hsm(phi);
@@ -46,6 +57,9 @@ TEST(HealthStateManagerTest, RegistersEntitiesAndStartStopCallsWork) {
   EXPECT_EQ(phi.states.back(), SystemHealthState::kStopped);
 }
 
+/**
+ * @test Checks if the system state is set to failed if any entity fails and if reporting via interface works.
+ */
 TEST(HealthStateManagerTest, AggregatesSystemFailedIfAnyEntityFailedAndReportsViaInterface) {
   FakePlatformHealth phi;
   HealthStateManager hsm(phi);
