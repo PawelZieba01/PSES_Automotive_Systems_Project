@@ -1,3 +1,11 @@
+# Autosar Adaptive platform - Platform Health Management - AGH 2026
+
+
+<img width="905" height="929" alt="image" src="https://github.com/user-attachments/assets/f01524b7-fb28-40ab-990c-f69ee9e98a20" />
+
+
+
+
 # GoogleTest – szybki start (Windows)
 
 ## Wymagania
